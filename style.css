@@ -104,3 +104,17 @@ dialog figure{width:100vw}dialog img{height:69svh}dialog .next,dialog .back{top:
 .other{padding:38px 0}.privacy h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@font-face{font-family:Instrument;src:url(a/instrument-serif-normal.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(a/instrument-serif-italic.woff2);font-style:italic;font-display:swap}
+.heroText{top:49%;left:6.5vw}
+.hero img{animation:none;transform:none;object-position:58% center}
+.hero canvas{z-index:-3}
+.hero:after{background:linear-gradient(#0519227a,transparent 30%,transparent 75%,#03151c55),linear-gradient(90deg,#041c259c,transparent 77%)}
+.heroText h1{font:400 min(7.35vw,13svh)/.99 Instrument,serif;letter-spacing:-.031em;margin:.23em 0 .38em -.025em}
+.heroText h1 em{letter-spacing:-.025em}
+#posada .pair img:first-child{object-position:69% center;filter:none}
+@media(max-width:960px){.heroText{top:45%}}
+@media(max-width:720px){
+.heroText{top:22%;left:5vw}.heroText h1{font-size:13.5vw;margin-top:22px}
+.hero:after{background:linear-gradient(#04192791,#05182775 15%,#001721a8 23%,#0017218c 31%,#03171b2e 70%,#00171c70)}
+}

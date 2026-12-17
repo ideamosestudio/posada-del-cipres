@@ -14,23 +14,6 @@ if(!motion.matches&&'IntersectionObserver'in window){
  const reveal=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px -3% 0px'})
  all('[data-show]').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait');reveal.observe(e)}})
 }
-const canvas=$('canvas')
-if(canvas&&!motion.matches){
- const ctx=canvas.getContext('2d')
- let w,h,last=0,id
- const flakes=Array.from({length:105},()=>({x:Math.random(),y:Math.random(),r:Math.random()**3}))
- function size(){w=canvas.width=canvas.offsetWidth;h=canvas.height=canvas.offsetHeight}
- function draw(now){
- const dt=Math.min(.08,(now-last)/1000);last=now;ctx.clearRect(0,0,w,h)
- for(const o of flakes){
- o.y=(o.y+dt*(9+o.r*32)/h)%1;o.x=(1+o.x+dt*(5+Math.sin(now*.001+o.y*9)*11)/w)%1
- ctx.fillStyle='rgba(255,255,249,'+(.16+o.r*.34)+')';ctx.beginPath();ctx.arc(w*o.x,h*o.y,.45+o.r*1.55,0,Math.PI*2);ctx.fill()
- }
- id=requestAnimationFrame(draw)
- }
- size();addEventListener('resize',size)
- new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(draw)}).observe(canvas)
-}
 const book=$('.book'),form=$('#enquiry')
 const format=d=>d?d.split('-').reverse().join('/'):'Elegí fecha'
 function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
