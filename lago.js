@@ -1,6 +1,5 @@
 (()=>{
-const hero=document.querySelector('.hero')
-const c=document.querySelector('.heroMedia canvas'),gl=c.getContext('webgl'),img=document.querySelector('.heroMedia img')
+const c=document.querySelector('canvas'),gl=c.getContext('webgl'),img=document.querySelector('.hero img')
 let active=true,clock=0,last=0,mx=.5,my=.5,x=.5,y=.5,age=10,px=0,py=0
 window.addEventListener('pointermove',e=>{
  const r=c.getBoundingClientRect()
@@ -54,11 +53,6 @@ function draw(now){
  document.querySelector('.heroText').style.opacity=Math.max(0,1-depth*2.35)
  const dt=Math.min(.05,(now-last)/1000);last=now
  if(active){clock+=dt;age+=dt;x+=(mx-x)*dt*5;y+=(my-y)*dt*5}
- hero.style.setProperty('--scene-rx',(1.5-(y-.5)*3.2).toFixed(2)+'deg')
- hero.style.setProperty('--scene-ry',(-8+(x-.5)*7.5).toFixed(2)+'deg')
- hero.style.setProperty('--scene-x',((x-.5)*13).toFixed(1)+'px')
- hero.style.setProperty('--scene-y',((y-.5)*-9).toFixed(1)+'px')
- hero.style.setProperty('--scene-scroll',(depth*42).toFixed(1)+'px')
  const scale=Math.min(1.65,devicePixelRatio,Math.sqrt(2250000/(c.clientWidth*c.clientHeight)))
  const w=Math.round(c.clientWidth*scale),h=Math.round(c.clientHeight*scale)
  if(c.width!=w||c.height!=h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}
@@ -75,7 +69,7 @@ img.decode().then(()=>{
  preference.addEventListener('change',update)
  document.addEventListener('visibilitychange',resume)
  c.addEventListener('webglcontextlost',()=>{c.hidden=true;active=false;document.querySelector('.heroText').style.opacity=''})
- hero.addEventListener('pointerleave',()=>{mx=my=.5})
+ document.querySelector('.hero').addEventListener('pointerleave',()=>{mx=my=.5})
  update()
 }).catch(()=>{c.hidden=true})
 }
