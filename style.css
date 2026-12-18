@@ -116,3 +116,37 @@ dialog figure{width:100vw}dialog img{height:69svh}dialog .next,dialog .back{top:
 .heroText{top:22%;left:5vw}.heroText h1{font-size:13.5vw;margin-top:22px}
 .hero:after{background:linear-gradient(#04192791,#05182775 15%,#001721a8 23%,#0017218c 31%,#03171b2e 70%,#00171c70)}
 }
+
+/* Movimiento editorial */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+.motion-on .home .hero>img{inset:-3%;width:106%;height:106%;max-width:none}
+.motion-on .home .hero:before{position:absolute;content:'';z-index:-1;right:-11vw;top:4vh;width:48vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e6a95325 0%,#d59f4f12 27%,transparent 66%);mix-blend-mode:screen;animation:nightGlow 9s var(--ease-in-out) infinite alternate;pointer-events:none}
+.motion-on .home .heroText .label{animation:heroLabelIn 650ms 80ms var(--ease-out) both}
+.motion-on .home .heroText .label:before{transform-origin:left;animation:heroLineIn 800ms 120ms var(--ease-out) both}
+.motion-on .home .heroText h1{animation:heroTitleIn 950ms 140ms var(--ease-out) both}
+.motion-on .home .heroText .explore{animation:heroSupportIn 650ms 340ms var(--ease-out) both}
+.motion-on .home .book{animation:bookEnter 850ms 420ms var(--ease-out) both}
+@keyframes nightGlow{from{opacity:.5;transform:translate3d(-4%,2%,0) scale(.92)}to{opacity:1;transform:translate3d(3%,-2%,0) scale(1.05)}}
+@keyframes heroLabelIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes heroLineIn{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes heroTitleIn{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translate3d(0,24px,0)}to{opacity:1;clip-path:inset(0 0 0 0);transform:translate3d(0,0,0)}}
+@keyframes heroSupportIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bookEnter{from{opacity:0;transform:translate3d(0,20px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+
+.motion-on .story.motion-story .pair{transition:transform 420ms var(--ease-out)}
+.motion-on .story.motion-story .pair img:first-child{opacity:.58;clip-path:inset(0 0 100% 0);transform:scale(1.045);transition:clip-path 900ms var(--ease-in-out),opacity 560ms var(--ease-out),transform 1200ms var(--ease-out)}
+.motion-on .story.motion-story .pair img+img{opacity:0;transform:translate3d(0,20px,0) scale(.965);transition:opacity 600ms 150ms var(--ease-out),transform 700ms 150ms var(--ease-out)}
+.motion-on .story.motion-story>div:last-child>.label{opacity:0;transition:opacity 450ms var(--ease-out)}
+.motion-on .story.motion-story>div:last-child>h2{opacity:0;transform:translate3d(0,18px,0);transition:opacity 620ms 70ms var(--ease-out),transform 620ms 70ms var(--ease-out)}
+.motion-on .story.motion-story>div:last-child>p{opacity:0;transform:translate3d(0,10px,0);transition:opacity 540ms 150ms var(--ease-out),transform 540ms 150ms var(--ease-out)}
+.motion-on .story.motion-story>div:last-child>.link{opacity:0;transform:translate3d(0,7px,0);transition:opacity 480ms 220ms var(--ease-out),transform 480ms 220ms var(--ease-out)}
+.motion-on .story.motion-story[data-motion=visible] .pair img:first-child{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}
+.motion-on .story.motion-story[data-motion=visible] .pair img+img{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.motion-on .story.motion-story[data-motion=visible]>div:last-child>*{opacity:1;transform:translate3d(0,0,0)}
+@media(hover:hover) and (pointer:fine){
+.motion-on .story.motion-story .pair:hover img:first-child{transform:scale(1.018)}
+.motion-on .story.motion-story .pair:hover img+img{transform:translate3d(0,-5px,0) scale(1.012)}
+}
+@media(prefers-reduced-motion:reduce){
+.motion-on .home .hero>img{inset:0;width:100%;height:100%;transform:none!important}.motion-on .home .hero:before{display:none}.motion-on .home .heroText>*,.motion-on .home .heroText .label:before,.motion-on .home .book{animation:none!important}.motion-on .story.motion-story .pair,.motion-on .story.motion-story .pair img,.motion-on .story.motion-story>div:last-child>*{clip-path:none;transform:none!important;transition:opacity 220ms ease!important}
+}
