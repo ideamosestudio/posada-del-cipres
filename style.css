@@ -12,8 +12,8 @@ nav>a:hover:after,nav>a[aria-current]:after{transform:scaleX(1)}.menu,.sub{displ
 .reserve,.solid{justify-content:center;gap:1.6em;font-size:clamp(14px,1.02vw,20px);font-weight:600;transition:background .35s,color .35s}
 .reserve{padding:.82em 1.5em;border:1px solid #ffffffbd;border-radius:2px}.reserve svg{width:1.3em}.reserve:hover{background:var(--sand);color:var(--ink)}.reserve:hover svg,.roomgrid a:hover svg{transform:translate(2px,-2px)}
 .hero,.cover,.land{position:relative;isolation:isolate;overflow:hidden;color:white}
-.hero{height:100svh;min-height:660px;background:#172b39}.hero img,.cover img,.land img,.hero canvas,.hero:after,.cover:after,.land:after{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
-.hero canvas{z-index:-1;pointer-events:none}.hero img{object-position:57% 55%;transform:scale(1.045);animation:drift 21s ease-in-out infinite alternate}
+.hero{height:100svh;min-height:660px;background:#172b39}.hero img,.cover img,.land img,.hero canvas,.land canvas,.hero:after,.cover:after,.land:after{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.hero canvas{z-index:-1;pointer-events:none}.land canvas{z-index:-3;pointer-events:none}.hero img{object-position:57% 55%;transform:scale(1.045);animation:drift 21s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.105) translate(-1.2%,-.4%)}}
 .hero:after,.cover:after,.land:after{content:'';z-index:-2;background:linear-gradient(90deg,#08171c69,transparent 68%),linear-gradient(#04131f60,transparent 33%,transparent 66%,#06141962)}
 .heroText,.cover>div{position:absolute;left:var(--edge);top:48%;transform:translateY(-50%)}.heroText{left:7.35vw}

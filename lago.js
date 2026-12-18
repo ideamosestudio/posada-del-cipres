@@ -1,5 +1,5 @@
 (()=>{
-const c=document.querySelector('canvas'),gl=c.getContext('webgl'),img=document.querySelector('.hero img')
+const section=document.querySelector('.lakeScene'),c=section.querySelector('canvas'),gl=c.getContext('webgl'),img=section.querySelector('img'),copy=section.querySelector(':scope>div')
 let active=true,clock=0,last=0,mx=.5,my=.5,x=.5,y=.5,age=10,px=0,py=0
 window.addEventListener('pointermove',e=>{
  const r=c.getBoundingClientRect()
@@ -50,7 +50,7 @@ function draw(now){
  if(!active||document.hidden)return
  const depth=Math.max(0,Math.min(1,-c.getBoundingClientRect().top/c.clientHeight))
  gl.uniform1f(loc('zoom'),depth)
- document.querySelector('.heroText').style.opacity=Math.max(0,1-depth*2.35)
+ copy.style.opacity=Math.max(0,1-depth*2.35)
  const dt=Math.min(.05,(now-last)/1000);last=now
  if(active){clock+=dt;age+=dt;x+=(mx-x)*dt*5;y+=(my-y)*dt*5}
  const scale=Math.min(1.65,devicePixelRatio,Math.sqrt(2250000/(c.clientWidth*c.clientHeight)))
@@ -64,12 +64,12 @@ img.decode().then(()=>{
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img)
  const preference=matchMedia('(prefers-reduced-motion: reduce)')
  let visible=true
- function update(){active=visible&&!preference.matches;c.hidden=preference.matches;if(c.hidden)document.querySelector('.heroText').style.opacity='';resume()}
+ function update(){active=visible&&!preference.matches;c.hidden=preference.matches;if(c.hidden)copy.style.opacity='';resume()}
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;update()}).observe(c.parentElement)
  preference.addEventListener('change',update)
  document.addEventListener('visibilitychange',resume)
- c.addEventListener('webglcontextlost',()=>{c.hidden=true;active=false;document.querySelector('.heroText').style.opacity=''})
- document.querySelector('.hero').addEventListener('pointerleave',()=>{mx=my=.5})
+ c.addEventListener('webglcontextlost',()=>{c.hidden=true;active=false;copy.style.opacity=''})
+ section.addEventListener('pointerleave',()=>{mx=my=.5})
  update()
 }).catch(()=>{c.hidden=true})
 }
